@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Monastery360 Design System - Sikkim Cultural Heritage Theme */
+
+@layer base {
+  :root {
+    /* Sikkim-inspired color palette */
+    --background: 45 20% 96%;
+    --foreground: 15 15% 15%;
+
+    --card: 45 30% 98%;
+    --card-foreground: 15 15% 15%;
+
+    --popover: 45 30% 98%;
+    --popover-foreground: 15 15% 15%;
+
+    /* Traditional Maroon - Primary monastery color */
+    --primary: 350 45% 25%;
+    --primary-foreground: 45 50% 95%;
+
+    /* Saffron Gold - Sacred accent color */
+    --secondary: 40 85% 65%;
+    --secondary-foreground: 15 15% 15%;
+
+    /* Warm cream tones */
+    --muted: 45 25% 92%;
+    --muted-foreground: 25 10% 45%;
+
+    /* Golden accent for highlights */
+    --accent: 45 80% 70%;
+    --accent-foreground: 15 15% 15%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 45 50% 95%;
+
+    --border: 40 20% 85%;
+    --input: 40 15% 90%;
+    --ring: 350 45% 25%;
+
+    /* Traditional monastery architecture radius */
+    --radius: 0.75rem;
+
+    /* Custom Monastery360 colors */
+    --monastery-maroon: 350 50% 22%;
+    --monastery-gold: 40 90% 60%;
+    --monastery-saffron: 35 85% 65%;
+    --himalayan-blue: 210 60% 45%;
+    --prayer-cream: 45 40% 94%;
+    --mandala-orange: 25 75% 58%;
+
+    /* Gradients */
+    --gradient-sunset: linear-gradient(135deg, hsl(var(--monastery-saffron)), hsl(var(--mandala-orange)));
+    --gradient-prayer: linear-gradient(180deg, hsl(var(--prayer-cream)), hsl(var(--background)));
+    --gradient-monastery: linear-gradient(135deg, hsl(var(--monastery-maroon)), hsl(var(--monastery-gold) / 0.8));
+
+    /* Shadows with cultural warmth */
+    --shadow-prayer: 0 10px 30px -5px hsl(var(--monastery-maroon) / 0.2);
+    --shadow-mandala: 0 20px 40px -10px hsl(var(--monastery-gold) / 0.3);
+
+    /* Animation */
+    --transition-prayer: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Traditional patterns and cultural elements */
+  .mandala-border {
+    border-image: repeating-linear-gradient(
+      45deg,
+      hsl(var(--monastery-gold)),
+      hsl(var(--monastery-gold)) 2px,
+      transparent 2px,
+      transparent 8px
+    ) 1;
+  }
+
+  .prayer-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--monastery-gold) / 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, hsl(var(--monastery-saffron) / 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .monastery-glow {
+    box-shadow: var(--shadow-prayer);
+  }
+
+  .mandala-glow {
+    box-shadow: var(--shadow-mandala);
+  }
+}
+
+@layer components {
+  /* Traditional button variants */
+  .btn-monastery {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 
+           shadow-lg hover:shadow-xl transition-all duration-300
+           border border-monastery-gold/20;
+  }
+
+  .btn-saffron {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/90
+           shadow-md hover:shadow-lg transition-all duration-300;
+  }
+
+  .btn-prayer {
+    @apply bg-gradient-to-r from-monastery-saffron to-mandala-orange 
+           text-white hover:shadow-mandala transition-all duration-300
+           border border-monastery-gold/30;
+  }
+
+  /* Cultural card styles */
+  .monastery-card {
+    @apply bg-card border border-border rounded-xl overflow-hidden
+           hover:shadow-prayer transition-all duration-300
+           hover:-translate-y-1;
+  }
+
+  /* Sacred text styles */
+  .sacred-text {
+    @apply text-monastery-maroon font-medium;
+  }
+
+  .blessing-text {
+    @apply text-monastery-gold font-semibold;
+  }
+}
